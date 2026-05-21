@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>六爻问卦</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" data-state="asking">
+      <div class="mist"></div>
+      <div class="bagua-field" aria-hidden="true">
+        <div class="bagua bagua-a">☰</div>
+        <div class="bagua bagua-b">☷</div>
+        <div class="bagua bagua-c">☵</div>
+        <div class="bagua bagua-d">☲</div>
+        <div class="bagua bagua-e">☳</div>
+        <div class="bagua bagua-f">☴</div>
+      </div>
+
+      <section class="ask-view" aria-label="问卦">
+        <form class="question-panel" id="questionForm">
+          <h1>请留下你的问题</h1>
+          <input
+            id="questionInput"
+            name="question"
+            type="text"
+            autocomplete="off"
+            placeholder="例如：这件事是否值得继续推进？"
+            aria-label="请输入你想问六爻的问题"
+            required
+          />
+        </form>
+      </section>
+
+      <section class="ritual-view" aria-label="起卦过场" aria-hidden="true">
+        <div class="ritual-stage">
+          <div class="wind-ring"></div>
+          <div class="shell">
+            <div class="shell-back"></div>
+            <div class="shell-lines"></div>
+          </div>
+          <div class="coin coin-1"><span></span></div>
+          <div class="coin coin-2"><span></span></div>
+          <div class="coin coin-3"><span></span></div>
+          <div class="coin coin-4"><span></span></div>
+          <div class="falling-coins">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="hexagram-bloom" id="ritualHexagram"></div>
+        </div>
+      </section>
+
+      <section class="result-view" aria-label="卦象结果" aria-hidden="true">
+        <div class="result-hexagram-bg" id="resultHexagramBg"></div>
+        <div class="result-content">
+          <div class="result-heading">
+            <p id="askedQuestion"></p>
+            <h2 id="hexagramName"></h2>
+          </div>
+          <article class="classic-text">
+            <span>易经原文</span>
+            <p id="classicText"></p>
+          </article>
+          <article class="reading-text">
+            <span>解读</span>
+            <p id="readingText"></p>
+          </article>
+          <button class="again-button" id="againButton" type="button">再问一卦</button>
+        </div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
